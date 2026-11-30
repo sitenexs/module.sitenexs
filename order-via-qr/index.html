@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Order Via QR di Meja — SiteNexs</title>
+
+    <!-- Meta SEO -->
+    <meta name="description" content="Solusi pemesanan mandiri berbasis QR Code di meja dari Sitenexs. Integrasi langsung antara antarmuka pelanggan, terminal kasir, dan panel manajemen menu & pembayaran.">
+    <meta name="keywords" content="Sistem Order Via QR, Digitalisasi Restoran & Kafe, Self-Order QR Meja, Sistem Kasir Terintegrasi Sitenexs">
+    <meta name="author" content="SiteNexs">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sitenexs.com/order-qr">
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sitenexs.com/order-qr">
+    <meta property="og:title" content="Sistem Order Via QR Terintegrasi — SiteNexs">
+    <meta property="og:description" content="Otomatisasi alur pemesanan di meja hingga pencatatan kasir dan manajemen menu secara real-time.">
+    <meta property="og:image" content="https://sitenexs.com/assets/og/main.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://sitenexs.com/assets/logo/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --accent: #10b981;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-subtle: #e2e8f0;
+            --border-medium: #cbd5e1;
+            --border-accent: #93c5fd;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.07);
+            --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.1);
+            --radius-sm: 0.45rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1.15rem;
+            --radius-xl: 1.5rem;
+            --radius-full: 9999px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 15px; width: 100%; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+        button, input, select, textarea { font-family: inherit; outline: none; }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; position: relative; z-index: 2; }
+
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .bg-gradient-soft { background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); }
+
+        .text-primary { color: var(--primary); }
+        .text-accent { color: var(--accent); }
+
+        .reveal { opacity: 0; transform: translateY(18px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.82rem 1.55rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .btn-sm { padding: 0.48rem 1.05rem; font-size: 0.82rem; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35); }
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25);
+        }
+        .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35); }
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border-medium);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+        .btn-block { width: 100%; border-radius: var(--radius-md); }
+
+        /* NAVBAR */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 1rem;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 800;
+            font-size: 1.18rem;
+            flex-shrink: 0;
+        }
+        .logo-text {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        .logo-img {
+            height: 35px; width: 35px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: #f1f5f9;
+            padding: 0.28rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-subtle);
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 0.42rem 0.85rem;
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .nav-links a:hover,
+        .nav-links a.active-link {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+        }
+        .nav-cta-desktop {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-shrink: 0;
+        }
+        .mobile-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #f8fafc;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 1.05rem;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+        .mobile-toggle:hover { border-color: var(--primary); color: var(--primary); }
+        #mobile-menu {
+            display: none;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.5rem 1.25rem 1.25rem 1.25rem;
+            box-shadow: var(--shadow-md);
+        }
+        #mobile-menu.show { display: block; }
+        #mobile-menu a.menu-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.82rem 0.25rem;
+            font-size: 0.94rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-main);
+        }
+        #mobile-menu a.menu-link:last-of-type { border-bottom: none; }
+        .mobile-menu-actions {
+            margin-top: 0.9rem;
+            padding-top: 0.9rem;
+            border-top: 1px dashed var(--border-medium);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+        }
+
+        /* SECTIONS */
+        .page-section { padding: 5.25rem 0; scroll-margin-top: 74px; }
+        .section-header { text-align: center; max-width: 720px; margin: 0 auto 3rem auto; }
+        .section-subtitle {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 0.65rem;
+            padding: 0.32rem 0.95rem;
+            background: rgba(37, 99, 235, 0.08);
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(37, 99, 235, 0.16);
+        }
+        .section-title {
+            font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 0.65rem;
+        }
+        .section-desc { font-size: 0.98rem; color: var(--text-muted); }
+
+        /* HERO SECTION */
+        .hero-promo { padding-top: 106px; padding-bottom: 4.75rem; overflow: hidden; }
+        .hero-intro {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 2.75rem auto;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 1.05rem;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #ffffff;
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.05rem;
+        }
+        .hero-title {
+            font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+        }
+        .hero-highlight-underline {
+            position: relative;
+            color: var(--primary);
+            display: inline-block;
+        }
+        .hero-highlight-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 100%;
+            height: 7px;
+            background: rgba(37, 99, 235, 0.18);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin: 0 auto 1.75rem auto;
+            line-height: 1.7;
+            max-width: 660px;
+        }
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        /* =========================================================
+           ARSITEKTUR 3 MODUL TERINTEGRASI (FORMAL & CLEAN)
+           ========================================================= */
+        .architecture-stage {
+            position: relative;
+            width: 100%;
+        }
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.65rem;
+            align-items: stretch;
+        }
+        .module-showcase-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 1.65rem 1.25rem 1.75rem 1.25rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+        }
+        .module-showcase-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-accent);
+            box-shadow: 0 24px 44px -12px rgba(37, 99, 235, 0.16);
+        }
+        .module-showcase-card.primary-highlight {
+            border: 2px solid var(--primary);
+            background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+        }
+
+        .module-header-meta {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .module-role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            padding: 0.32rem 0.82rem;
+            border-radius: var(--radius-full);
+        }
+        .module-role-pill.customer { background: #eff6ff; color: #1d4ed8; }
+        .module-role-pill.cashier { background: #dcfce7; color: #15803d; }
+        .module-role-pill.admin { background: #f1f5f9; color: #334155; }
+
+        .module-seq-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Device Viewport (Muat 100% Lebar Mobile Website Tanpa Terpotong) */
+        .device-frame {
+            width: 268px;
+            height: 536px;
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 38px;
+            padding: 9px;
+            box-shadow:
+                0 20px 40px -12px rgba(15, 23, 42, 0.32),
+                inset 0 0 0 1.5px #475569,
+                inset -2px 0 5px rgba(255, 255, 255, 0.14);
+            position: relative;
+        }
+        .device-frame::before {
+            content: '';
+            position: absolute;
+            left: -2.5px;
+            top: 102px;
+            width: 2.5px;
+            height: 36px;
+            background: #475569;
+            border-radius: 3px 0 0 3px;
+        }
+        .device-frame::after {
+            content: '';
+            position: absolute;
+            left: -2.5px;
+            top: 148px;
+            width: 2.5px;
+            height: 36px;
+            background: #475569;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .device-screen {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Status Bar */
+        .device-status-bar {
+            height: 26px;
+            background: #ffffff;
+            padding: 0 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.63rem;
+            font-weight: 800;
+            color: #0f172a;
+            position: relative;
+            z-index: 6;
+            flex-shrink: 0;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.65);
+            user-select: none;
+        }
+        .status-time {
+            letter-spacing: -0.02em;
+            min-width: 34px;
+        }
+        .device-camera-pill {
+            width: 64px;
+            height: 15px;
+            background: #0f172a;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 6px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+        .device-camera-lens {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #38bdf8, #1e3a8a 70%, #090d16 100%);
+        }
+        .status-icons {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.6rem;
+            color: #0f172a;
+        }
+        .battery-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            font-size: 0.58rem;
+            font-weight: 800;
+        }
+
+        /* Skala Iframe 0.62 -> Lebar Virtual ~403px (Muat Rapi di Dalam Layar) */
+        .device-viewport {
+            flex: 1;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .device-loader {
+            position: absolute;
+            inset: 0;
+            background: rgba(248, 250, 252, 0.96);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            z-index: 5;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .device-loader.hidden {
+            opacity: 0;
+        }
+        .device-iframe {
+            width: 161.29%;
+            height: 161.29%;
+            transform: scale(0.62);
+            transform-origin: top left;
+            border: none;
+            display: block;
+            pointer-events: auto;
+        }
+        .device-home-bar {
+            height: 13px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .device-home-bar span {
+            width: 78px;
+            height: 3.5px;
+            border-radius: 9999px;
+            background: #cbd5e1;
+        }
+
+        .module-details {
+            margin-top: 1.2rem;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        .module-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+        }
+        .module-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 1.1rem;
+            max-width: 280px;
+        }
+        .module-actions {
+            margin-top: auto;
+            width: 100%;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .scroll-guide-mobile {
+            display: none;
+            justify-content: center;
+            margin-top: 0.75rem;
+        }
+        .scroll-guide-pill {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            padding: 0.38rem 0.95rem;
+            border-radius: var(--radius-full);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            box-shadow: var(--shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* KEUNGGULAN OPERASIONAL */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .benefit-card {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.9rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-lg);
+        }
+        .benefit-card.featured {
+            border: 2px solid var(--primary);
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        }
+        .benefit-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.15rem;
+        }
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        .benefit-num {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.26rem 0.7rem;
+            border-radius: var(--radius-full);
+        }
+        .benefit-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        .benefit-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 1.05rem;
+        }
+        .benefit-example {
+            margin-top: auto;
+            background: #f8fafc;
+            border-left: 3px solid var(--accent);
+            padding: 0.65rem 0.85rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 0.81rem;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        /* ALUR KERJA 4 TAHAP */
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+        .flow-card {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.6rem 1.3rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+        .flow-step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.95rem;
+        }
+        .flow-card h3 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin-bottom: 0.45rem;
+        }
+        .flow-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* FORMULIR PENGAJUAN */
+        .promo-box {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.15rem;
+        }
+        .form-group { margin-bottom: 1.15rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.82rem 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-medium);
+            background: var(--bg-body);
+            font-size: 0.94rem;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        /* FAQ */
+        .faq-list {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+        .faq-item {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.15rem 1.25rem;
+            text-align: left;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+        }
+        .faq-question i { transition: transform 0.25s ease; color: var(--text-muted); }
+        .faq-answer {
+            display: none;
+            padding: 0.85rem 1.25rem 1.15rem 1.25rem;
+            font-size: 0.91rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .faq-item.open .faq-answer { display: block; }
+        .faq-item.open .faq-question i { transform: rotate(180deg); color: var(--primary); }
+
+        /* FOOTER */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.25rem 0;
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* FLOATING WA */
+        .wa-float {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+        .wa-float:hover { transform: scale(1.08); }
+
+        @media (max-width: 1040px) {
+            .architecture-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 1.15rem;
+                padding: 0.25rem 0.25rem 1rem 0.25rem;
+                scrollbar-width: thin;
+            }
+            .module-showcase-card {
+                flex: 0 0 315px;
+                scroll-snap-align: center;
+            }
+            .scroll-guide-mobile {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .nav-cta-desktop { display: none; }
+            .mobile-toggle { display: inline-flex; }
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+            .flow-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .page-section { padding: 3.75rem 0; }
+            .hero-promo { padding-top: 94px; padding-bottom: 3.75rem; }
+            .benefits-grid, .flow-grid, .form-grid { grid-template-columns: 1fr; }
+            .promo-box { padding: 1.5rem; }
+            .hero-cta-group { flex-direction: column; }
+            .hero-cta-group .btn { width: 100%; }
+            .module-showcase-card {
+                flex: 0 0 302px;
+                padding: 1.35rem 0.9rem 1.45rem 0.9rem;
+            }
+            .device-frame {
+                width: 256px;
+                height: 512px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header id="navbar">
+        <div class="container nav-container">
+            <a href="https://sitenexs.com/" class="logo">
+                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs" class="logo-img" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
+                <span class="logo-text">SiteNexs</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi Utama">
+                <a href="#modul-terintegrasi">Simulasi Sistem</a>
+                <a href="#keunggulan">Keunggulan</a>
+                <a href="#alur-operasional">Alur Operasional</a>
+                <a href="#faq">FAQ</a>
+                <a href="https://sitenexs.com/#harga">Harga</a>
+            </nav>
+
+            <div class="nav-cta-desktop">
+                <a href="https://sitenexs.com/" class="btn btn-secondary btn-sm">Beranda</a>
+                <a href="#ajukan-qr" class="btn btn-primary btn-sm">Ajukan Sistem</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Buka Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu">
+            <a href="#modul-terintegrasi" class="menu-link">Simulasi Sistem Terintegrasi <i class="fas fa-chevron-right text-muted"></i></a>
+            <a href="#keunggulan" class="menu-link">Keunggulan Operasional <i class="fas fa-chevron-right text-muted"></i></a>
+            <a href="#alur-operasional" class="menu-link">Alur Pemesanan Meja <i class="fas fa-chevron-right text-muted"></i></a>
+            <a href="#faq" class="menu-link">Pertanyaan Umum (FAQ) <i class="fas fa-chevron-right text-muted"></i></a>
+            <a href="https://sitenexs.com/#harga" class="menu-link">Lihat Paket Harga <i class="fas fa-chevron-right text-muted"></i></a>
+            <div class="mobile-menu-actions">
+                <a href="https://sitenexs.com/" class="btn btn-secondary btn-sm">Beranda</a>
+                <a href="#ajukan-qr" class="btn btn-primary btn-sm">Ajukan Sistem</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION + ARSITEKTUR 3 MODUL TERINTEGRASI -->
+    <section id="modul-terintegrasi" class="hero-promo bg-gradient-soft bg-grid-pattern">
+        <div class="container">
+            <div class="hero-intro reveal active">
+                <div class="hero-badge">
+                    <i class="fas fa-qrcode"></i> Solusi Pemesanan Mandiri Berbasis QR Code
+                </div>
+                <h1 class="hero-title">
+                    Pelanggan Scan QR di Meja, <span class="hero-highlight-underline">Pesanan Langsung Masuk</span> ke Sistem Kasir
+                </h1>
+                <p class="hero-desc">
+                    Sistem <strong>Order Via QR Sitenexs</strong> menghubungkan tiga antarmuka utama secara real-time: halaman pemesanan pelanggan di meja, layar penerimaan pesanan kasir, serta panel administrasi menu dan pembayaran.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#ajukan-qr" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Ajukan Pemasangan Sistem
+                    </a>
+                    <a href="https://wa.me/6285177137899?text=Halo%20Sitenexs,%20saya%20ingin%20berkonsultasi%20mengenai%20sistem%20Order%20Via%20QR%20di%20meja." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Konsultasi Langsung
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3 MODUL TERINTEGRASI BERDAMPINGAN -->
+            <div class="architecture-stage reveal active">
+                <div class="architecture-grid">
+
+                    <!-- MODUL 1: ANTARMUKA PEMESANAN PELANGGAN -->
+                    <article class="module-showcase-card">
+                        <div class="module-header-meta">
+                            <span class="module-role-pill customer">
+                                <i class="fas fa-utensils"></i> Antarmuka Pelanggan
+                            </span>
+                            <span class="module-seq-label">Tahap 01</span>
+                        </div>
+
+                        <div class="device-frame">
+                            <div class="device-screen">
+                                <div class="device-status-bar">
+                                    <span class="status-time device-live-clock">09:41</span>
+                                    <div class="device-camera-pill" aria-hidden="true">
+                                        <span class="device-camera-lens"></span>
+                                    </div>
+                                    <div class="status-icons">
+                                        <i class="fas fa-signal"></i>
+                                        <i class="fas fa-wifi"></i>
+                                        <span class="battery-badge">100% <i class="fas fa-battery-full text-accent"></i></span>
+                                    </div>
+                                </div>
+
+                                <div class="device-viewport">
+                                    <div class="device-loader" id="loaderCustomerOrder">
+                                        <i class="fas fa-spinner fa-spin" style="font-size: 1.3rem;"></i>
+                                        <span>Memuat halaman pemesanan...</span>
+                                    </div>
+                                    <iframe
+                                        src="https://usahaweb.sitenexs.com/order/pesan"
+                                        class="device-iframe"
+                                        scrolling="yes"
+                                        title="Simulasi Antarmuka Pemesanan Pelanggan"
+                                        onload="document.getElementById('loaderCustomerOrder')?.classList.add('hidden')"
+                                    ></iframe>
+                                </div>
+
+                                <div class="device-home-bar" aria-hidden="true">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-details">
+                            <h2 class="module-title">Halaman Pemesanan Meja</h2>
+                            <p class="module-desc">
+                                Pelanggan memindai QR Code di meja, memilih menu yang tersedia, mencantumkan catatan, dan mengirimkan pesanan secara mandiri.
+                            </p>
+                            <div class="module-actions">
+                                <a href="https://usahaweb.sitenexs.com/order/pesan" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    Buka Antarmuka <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- MODUL 2: TERMINAL KASIR REAL-TIME -->
+                    <article class="module-showcase-card primary-highlight">
+                        <div class="module-header-meta">
+                            <span class="module-role-pill cashier">
+                                <i class="fas fa-cash-register"></i> Terminal Kasir
+                            </span>
+                            <span class="module-seq-label">Tahap 02</span>
+                        </div>
+
+                        <div class="device-frame">
+                            <div class="device-screen">
+                                <div class="device-status-bar">
+                                    <span class="status-time device-live-clock">09:41</span>
+                                    <div class="device-camera-pill" aria-hidden="true">
+                                        <span class="device-camera-lens"></span>
+                                    </div>
+                                    <div class="status-icons">
+                                        <i class="fas fa-signal"></i>
+                                        <i class="fas fa-wifi"></i>
+                                        <span class="battery-badge">100% <i class="fas fa-battery-full text-accent"></i></span>
+                                    </div>
+                                </div>
+
+                                <div class="device-viewport">
+                                    <div class="device-loader" id="loaderCashierTerminal">
+                                        <i class="fas fa-spinner fa-spin" style="font-size: 1.3rem;"></i>
+                                        <span>Memuat terminal kasir...</span>
+                                    </div>
+                                    <iframe
+                                        src="https://usahaweb.sitenexs.com/order/kasir"
+                                        class="device-iframe"
+                                        scrolling="yes"
+                                        title="Simulasi Terminal Kasir"
+                                        onload="document.getElementById('loaderCashierTerminal')?.classList.add('hidden')"
+                                    ></iframe>
+                                </div>
+
+                                <div class="device-home-bar" aria-hidden="true">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-details">
+                            <h2 class="module-title">Penerimaan Pesanan Kasir</h2>
+                            <p class="module-desc">
+                                Pesanan dari setiap meja masuk secara otomatis ke layar kasir lengkap dengan rincian menu, nomor meja, dan status pembayaran.
+                            </p>
+                            <div class="module-actions">
+                                <a href="https://usahaweb.sitenexs.com/order/kasir" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    Buka Terminal <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- MODUL 3: PANEL ADMINISTRASI MENU & PEMBAYARAN -->
+                    <article class="module-showcase-card">
+                        <div class="module-header-meta">
+                            <span class="module-role-pill admin">
+                                <i class="fas fa-sliders"></i> Panel Administrasi
+                            </span>
+                            <span class="module-seq-label">Tahap 03</span>
+                        </div>
+
+                        <div class="device-frame">
+                            <div class="device-screen">
+                                <div class="device-status-bar">
+                                    <span class="status-time device-live-clock">09:41</span>
+                                    <div class="device-camera-pill" aria-hidden="true">
+                                        <span class="device-camera-lens"></span>
+                                    </div>
+                                    <div class="status-icons">
+                                        <i class="fas fa-signal"></i>
+                                        <i class="fas fa-wifi"></i>
+                                        <span class="battery-badge">100% <i class="fas fa-battery-full text-accent"></i></span>
+                                    </div>
+                                </div>
+
+                                <div class="device-viewport">
+                                    <div class="device-loader" id="loaderAdminPanel">
+                                        <i class="fas fa-spinner fa-spin" style="font-size: 1.3rem;"></i>
+                                        <span>Memuat panel administrasi...</span>
+                                    </div>
+                                    <iframe
+                                        src="https://usahaweb.sitenexs.com/order/admin"
+                                        class="device-iframe"
+                                        scrolling="yes"
+                                        title="Simulasi Panel Administrasi"
+                                        onload="document.getElementById('loaderAdminPanel')?.classList.add('hidden')"
+                                    ></iframe>
+                                </div>
+
+                                <div class="device-home-bar" aria-hidden="true">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-details">
+                            <h2 class="module-title">Manajemen Menu & Pembayaran</h2>
+                            <p class="module-desc">
+                                Kelola daftar menu yang tersedia, perbarui harga, nonaktifkan stok yang habis, serta atur metode pembayaran secara langsung.
+                            </p>
+                            <div class="module-actions">
+                                <a href="https://usahaweb.sitenexs.com/order/admin" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    Buka Panel <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="scroll-guide-mobile">
+                    <span class="scroll-guide-pill">
+                        <i class="fas fa-arrows-left-right text-primary"></i> Geser ke samping untuk melihat seluruh modul
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN OPERASIONAL -->
+    <section id="keunggulan" class="page-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Efisiensi Operasional</span>
+                <h2 class="section-title">Keunggulan Sistem Order Via QR bagi Bisnis Kuliner</h2>
+                <p class="section-desc">Dirancang untuk mempercepat pelayanan meja, mengurangi antrean kasir, dan mempermudah pengelolaan stok harian.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card featured reveal">
+                    <div class="benefit-top-row">
+                        <div class="benefit-icon"><i class="fas fa-bolt"></i></div>
+                        <span class="benefit-num">Keunggulan 01</span>
+                    </div>
+                    <h3 class="benefit-title">Mengurangi Antrean pada Jam Sibuk</h3>
+                    <p class="benefit-desc">
+                        Pelanggan dapat langsung memindai kode QR di meja dan mengirimkan pesanan tanpa perlu mengantre di depan meja kasir.
+                    </p>
+                    <div class="benefit-example">
+                        <strong>Dampak Operasional:</strong> Beberapa meja dapat melakukan pemesanan secara bersamaan dengan lebih tertib.
+                    </div>
+                </div>
+
+                <div class="benefit-card featured reveal">
+                    <div class="benefit-top-row">
+                        <div class="benefit-icon"><i class="fas fa-pen-to-square"></i></div>
+                        <span class="benefit-num">Keunggulan 02</span>
+                    </div>
+                    <h3 class="benefit-title">Pembaruan Menu & Metode Pembayaran Real-Time</h3>
+                    <p class="benefit-desc">
+                        Melalui panel administrasi, pemilik usaha dapat memperbarui ketersediaan menu yang habis serta mengatur opsi pembayaran tanpa perlu mencetak ulang daftar menu fisik.
+                    </p>
+                    <div class="benefit-example">
+                        <strong>Efisiensi Biaya:</strong> Menghilangkan biaya pencetakan ulang buku menu setiap kali terjadi perubahan harga atau stok.
+                    </div>
+                </div>
+
+                <div class="benefit-card reveal">
+                    <div class="benefit-top-row">
+                        <div class="benefit-icon"><i class="fas fa-receipt"></i></div>
+                        <span class="benefit-num">Keunggulan 03</span>
+                    </div>
+                    <h3 class="benefit-title">Akurasi Pesanan & Identitas Nomor Meja</h3>
+                    <p class="benefit-desc">
+                        Setiap item dan catatan khusus yang dipilih pelanggan diteruskan langsung ke terminal kasir sehingga meminimalkan risiko kesalahan pencatatan manual.
+                    </p>
+                    <div class="benefit-example">
+                        <strong>Kualitas Layanan:</strong> Mempercepat koordinasi antara kasir, dapur, dan pramusaji saat pengantaran pesanan.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALUR KERJA DI MEJA -->
+    <section id="alur-operasional" class="page-section bg-gradient-soft bg-grid-pattern">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Alur Kerja Sistem</span>
+                <h2 class="section-title">Proses Pemesanan Terintegrasi di Tempat Usaha Anda</h2>
+                <p class="section-desc">Alur operasional yang ringkas dari pemindaian kode QR di meja hingga penyelesaian transaksi di kasir.</p>
+            </div>
+
+            <div class="flow-grid">
+                <div class="flow-card reveal">
+                    <div class="flow-step-num">1</div>
+                    <h3>Pemindaian QR Meja</h3>
+                    <p>Pelanggan memindai kode QR pada meja menggunakan kamera perangkat seluler untuk mengakses katalog menu.</p>
+                </div>
+                <div class="flow-card reveal">
+                    <div class="flow-step-num">2</div>
+                    <h3>Pemilihan Menu & Pembayaran</h3>
+                    <p>Pelanggan memilih menu yang tersedia, menambahkan catatan pesanan, serta memilih metode pembayaran aktif.</p>
+                </div>
+                <div class="flow-card reveal">
+                    <div class="flow-step-num">3</div>
+                    <h3>Penerimaan di Kasir</h3>
+                    <p>Rincian pesanan tampil secara otomatis pada terminal kasir beserta informasi nomor meja dan status transaksi.</p>
+                </div>
+                <div class="flow-card reveal">
+                    <div class="flow-step-num">4</div>
+                    <h3>Kontrol Administrasi</h3>
+                    <p>Pemilik usaha dapat mengelola ketersediaan menu dan pengaturan metode pembayaran kapan saja melalui panel admin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULIR PENGAJUAN ORDER VIA QR -->
+    <section id="ajukan-qr" class="page-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Implementasi Sistem</span>
+                <h2 class="section-title">Ajukan Pemasangan Order Via QR</h2>
+                <p class="section-desc">Lengkapi informasi usaha Anda di bawah ini untuk penyiapan sistem pemesanan meja, kasir, dan panel admin bersama tim Sitenexs.</p>
+            </div>
+
+            <form id="promoQrForm" class="promo-box reveal">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bizName">Nama Usaha / Kafe / Restoran *</label>
+                        <input type="text" id="bizName" class="form-control" required placeholder="Contoh: Kopi Senja Bengkulu">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerName">Nama Pemilik / Penanggung Jawab *</label>
+                        <input type="text" id="ownerName" class="form-control" required placeholder="Contoh: Andi Pratama">
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tableCount">Perkiraan Jumlah Meja *</label>
+                        <select id="tableCount" class="form-control">
+                            <option value="1 - 10 Meja">1 - 10 Meja</option>
+                            <option value="11 - 25 Meja">11 - 25 Meja</option>
+                            <option value="26 - 50 Meja">26 - 50 Meja</option>
+                            <option value="Lebih dari 50 Meja">Lebih dari 50 Meja</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bizCity">Kota / Lokasi Usaha *</label>
+                        <input type="text" id="bizCity" class="form-control" required placeholder="Contoh: Kota Bengkulu">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label for="bizNote">Kebutuhan Tambahan (Opsional)</label>
+                    <textarea id="bizNote" rows="3" class="form-control" placeholder="Contoh: 30 item menu minuman & makanan, metode pembayaran tunai dan QRIS."></textarea>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1; min-width: 220px;">
+                        <i class="fab fa-whatsapp"></i> Kirim Pengajuan via WhatsApp
+                    </button>
+                    <a href="https://sitenexs.com/#harga" class="btn btn-secondary" style="min-width: 180px;">
+                        <i class="fas fa-tags"></i> Lihat Paket Harga
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="page-section bg-gradient-soft">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Informasi Tambahan</span>
+                <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+            </div>
+
+            <div class="faq-list reveal">
+                <div class="faq-item open">
+                    <button type="button" class="faq-question">
+                        <span>Apakah pelanggan perlu mengunduh aplikasi tambahan untuk memesan?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Tidak perlu. Pelanggan cukup memindai kode QR di meja menggunakan kamera perangkat seluler, dan halaman pemesanan akan terbuka secara langsung melalui browser.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Bagaimana cara memperbarui status menu apabila stok habis?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Pemilik atau pengelola dapat membuka panel administrasi dari ponsel maupun komputer untuk mengubah status ketersediaan menu secara langsung. Perubahan akan segera tampil pada halaman pelanggan.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Apakah pilihan metode pembayaran dapat disesuaikan sendiri?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Dapat disesuaikan. Melalui panel administrasi, Anda dapat mengatur metode pembayaran yang tersedia untuk pelanggan seperti pembayaran tunai di kasir, QRIS, maupun transfer sesuai kebijakan usaha Anda.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Perangkat apa saja yang dapat digunakan untuk mengakses terminal kasir dan admin?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Karena berbasis web, baik halaman pemesanan, terminal kasir, maupun panel administrasi dapat diakses melalui smartphone, tablet, maupun komputer desktop dengan koneksi internet.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem;">SiteNexs — Mitra Digitalisasi UMKM Indonesia</p>
+            <p>&copy; 2026 Sitenexs. <a href="https://sitenexs.com/" style="color: var(--primary); font-weight: 600;">Kembali ke Halaman Utama</a></p>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/6285177137899?text=Halo%20Sitenexs,%20saya%20ingin%20berkonsultasi%20mengenai%20pemasangan%20sistem%20Order%20Via%20QR%20di%20meja." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat WhatsApp Sitenexs">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('show'));
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.remove('show'));
+                });
+            }
+
+            // Jam Real-Time pada Status Bar Perangkat
+            const liveClocks = document.querySelectorAll('.device-live-clock');
+            function updateAllDeviceClocks() {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const timeStr = `${hh}:${mm}`;
+                liveClocks.forEach(el => {
+                    el.textContent = timeStr;
+                });
+            }
+            updateAllDeviceClocks();
+            setInterval(updateAllDeviceClocks, 15000);
+
+            // Form Submit ke WhatsApp
+            const promoQrForm = document.getElementById('promoQrForm');
+            if (promoQrForm) {
+                promoQrForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const bizName = document.getElementById('bizName').value.trim();
+                    const ownerName = document.getElementById('ownerName').value.trim();
+                    const tableCount = document.getElementById('tableCount').value;
+                    const bizCity = document.getElementById('bizCity').value.trim();
+                    const bizNote = document.getElementById('bizNote').value.trim();
+
+                    const text =
+                        `Halo Sitenexs, saya ingin mengajukan pemasangan sistem *Order Via QR di Meja*:\n\n` +
+                        `• Nama Usaha: ${bizName}\n` +
+                        `• Penanggung Jawab: ${ownerName}\n` +
+                        `• Perkiraan Jumlah Meja: ${tableCount}\n` +
+                        `• Kota: ${bizCity}\n` +
+                        `• Kebutuhan Tambahan: ${bizNote || '-'}`;
+
+                    window.open(`https://wa.me/6285177137899?text=${encodeURIComponent(text)}`, '_blank');
+                });
+            }
+
+            // FAQ Accordion
+            document.querySelectorAll('.faq-question').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.faq-item');
+                    item.classList.toggle('open');
+                });
+            });
+
+            // Scroll Reveal
+            const reveals = document.querySelectorAll('.reveal');
+            function handleReveal() {
+                const winH = window.innerHeight;
+                reveals.forEach(el => {
+                    if (el.getBoundingClientRect().top < winH - 50) {
+                        el.classList.add('active');
+                    }
+                });
+            }
+            window.addEventListener('scroll', handleReveal);
+            handleReveal();
+        });
+    </script>
+</body>
+</html>
